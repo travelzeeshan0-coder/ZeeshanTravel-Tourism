@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Zeeshan Travel & Tourism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .service-card-premium {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(to bottom right, #ffffff, #f8fafc);
+        }
+        .service-card-premium:hover {
+            box-shadow: 0 40px 70px -15px rgba(30, 58, 138, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Small Hero -->
+    <header class="pt-32 pb-20 bg-blue-900 text-white text-center">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-5xl font-playfair font-bold mb-4" data-i18n="our_premium_services">Our Premium Services</h1>
+            <p class="text-blue-100 max-w-2xl mx-auto" data-i18n="services_hero_subtitle">Comprehensive travel and immigration solutions for your future.</p>
+        </div>
+    </header>
+
+    <main class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
+                <!-- Work Permit -->
+                <div class="service-card-premium p-10 rounded-[3rem] shadow-sm border border-slate-100 relative group overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-bl-full transform translate-x-8 -translate-y-8 group-hover:translate-x-4 group-hover:-translate-y-4 transition-transform"></div>
+                    <div class="w-14 h-14 bg-blue-50 text-blue-700 rounded-xl flex items-center justify-center mb-6"><i data-lucide="briefcase"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">Work Permit Visa</h3>
+                    <p class="text-slate-600 mb-6">ইউরোপের শেঞ্জেন (Schengen) এবং নন-শেঞ্জেন (Non-Schengen) উভয় দেশের কাজের ভিসার জন্য সম্পূর্ণ সহযোগিতা।</p>
+                    <ul class="text-sm text-slate-500 space-y-2 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Job Offer Assistance</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> File Processing</li>
+                    </ul>
+                    <a href="contact.html?type=work" class="text-blue-700 font-bold hover:underline">Inquire Now &rarr;</a>
+                </div>
+
+                <!-- Tourist Visa -->
+                <div class="service-card-premium p-10 rounded-[3rem] shadow-sm border border-slate-100 relative group overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-green-500/5 rounded-bl-full transform translate-x-8 -translate-y-8 group-hover:translate-x-4 group-hover:-translate-y-4 transition-transform"></div>
+                    <div class="w-14 h-14 bg-green-50 text-green-700 rounded-xl flex items-center justify-center mb-6"><i data-lucide="globe"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">Tourist Visa</h3>
+                    <p class="text-slate-600 mb-6">ইউরোপের শেঞ্জেন এবং নন-শেঞ্জেন দেশসহ বিশ্বের যেকোনো দেশে ভ্রমণের জন্য দ্রুত এবং নির্ভরযোগ্য ভিসা প্রসেসিং।</p>
+                    <ul class="text-sm text-slate-500 space-y-2 mb-8">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Document Preparation</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Custom Travel Plans</li>
+                    </ul>
+                    <a href="contact.html?type=tourist" class="text-blue-700 font-bold hover:underline">Inquire Now &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Featured Insurance Card -->
+            <div class="bg-blue-900 rounded-[2rem] p-12 text-white flex flex-col md:flex-row items-center justify-between max-w-5xl mx-auto">
+                <div class="flex items-center gap-6 mb-6 md:mb-0">
+                    <div class="w-20 h-20 bg-amber-500 text-blue-900 rounded-2xl flex items-center justify-center shrink-0"><i data-lucide="shield" class="w-10 h-10"></i></div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-2">Travel Insurance</h3>
+                        <p class="text-blue-100">Ensure your safety with comprehensive global coverage.</p>
+                    </div>
+                </div>
+                <a href="contact.html?type=insurance" class="bg-white text-blue-900 px-8 py-4 rounded-xl font-bold hover:bg-amber-500 transition-all">Get Quote</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <a href="index.html" class="text-2xl font-playfair font-bold text-white mb-6 inline-block">Zeeshan <span class="text-amber-500">Travel</span></a>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12 text-slate-300 border-b border-slate-800 pb-12">
+                <div class="space-y-2">
+                    <h4 class="text-amber-500 font-bold uppercase tracking-wider text-xs">অফিসের ঠিকানা:</h4>
+                    <p class="text-xs">17 KDA Avenue. R.Amin Trade Center (6th Floor),<br>Tetultala Intersection, Sheikhpara, Khulna.</p>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="text-amber-500 font-bold uppercase tracking-wider text-xs">মোবাইল নম্বর:</h4>
+                    <p class="text-xs">+880 1908 019964</p>
+                    <p class="text-xs">+880 1908 702364</p>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="text-amber-500 font-bold uppercase tracking-wider text-xs">ইমেইল:</h4>
+                    <p class="text-xs">travelzeeshan0@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <a href="about.html" class="hover:text-white">About</a>
+                <a href="services.html" class="text-white">Services</a>
+                <a href="contact.html" class="hover:text-white">Contact</a>
+            </div>
+            <div class="flex justify-center gap-6 mt-4 text-[10px] uppercase tracking-widest">
+                <a href="privacy-policy.html" class="hover:text-white">Privacy Policy</a>
+                <a href="terms-of-service.html" class="hover:text-white">Terms of Service</a>
+            </div>
+            <p class="text-xs pt-6">&copy; 2024 Zeeshan Travel & Tourism. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

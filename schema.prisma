@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Inquiry {
+  id        String        @id @default(cuid())
+  name      String
+  phone     String
+  email     String
+  service   String
+  message   String   @db.Text
+  visaType  String?
+  subject   String?
+  visitorIp String?
+  emailSent Boolean  @default(false)
+  emailError String?
+  status    InquiryStatus @default(NEW)
+  createdAt DateTime      @default(now())
+}
+
+enum InquiryStatus {
+  NEW
+  REPLIED
+  CLOSED
+}
+
+model Appointment {
+  id        String            @id @default(cuid())
+  name      String
+  phone     String
+  date      DateTime
+  service   String
+  notes     String?
+  status    AppointmentStatus @default(PENDING)
+  createdAt DateTime          @default(now())
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model Job {
+  id          String   @id @default(cuid())
+  title       String
+  location    String
+  sector      String
+  salary      String
+  requirements String[]
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  category    String   @default("Immigration")
+  content     String   @db.Text
+  thumbnail   String
+  author      String
+  publishedAt DateTime @default(now())
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      String   @default("ADMIN")
+}

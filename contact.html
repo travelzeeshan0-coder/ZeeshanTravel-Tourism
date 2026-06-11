@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Zeeshan Travel & Tourism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Small Hero -->
+    <header class="pt-32 pb-20 bg-blue-900 text-white text-center">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-5xl font-playfair font-bold mb-4">Get in <span class="text-amber-500">Touch</span></h1>
+            <p class="text-blue-100 max-w-2xl mx-auto">Our experts are ready to guide your global career journey.</p>
+        </div>
+    </header>
+
+    <main class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-[3rem] shadow-xl overflow-hidden flex flex-col lg:flex-row max-w-6xl mx-auto">
+                <div class="lg:w-1/3 bg-blue-900 p-12 text-white">
+                    <h3 class="text-2xl font-playfair font-bold mb-8">Office Information</h3>
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <i data-lucide="map-pin" class="text-amber-500 shrink-0"></i>
+                            <p>6th Floor, R. Amin Trade Center, 17 KDA Avenue, Tetultola More, Khulna</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <i data-lucide="phone" class="text-amber-500 shrink-0"></i>
+                            <div class="text-sm">
+                                <p class="cursor-pointer hover:text-amber-500 transition-colors" onclick="navigator.clipboard.writeText('+8801908019964'); alert('Number copied: +880 1908 019964');">+880 1908 019964</p>
+                                <p class="cursor-pointer hover:text-amber-500 transition-colors mt-1" onclick="navigator.clipboard.writeText('+8801908702364'); alert('Number copied: +880 1908 702364');">+880 1908 702364</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <i data-lucide="mail" class="text-amber-500 shrink-0"></i>
+                            <p class="cursor-pointer hover:text-amber-500 transition-colors" onclick="navigator.clipboard.writeText('travelzeeshan0@gmail.com'); alert('Email address copied!');">travelzeeshan0@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="mt-12 h-48 rounded-2xl overflow-hidden grayscale">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.5677055018654!2d89.55086037531773!3d22.818476679318183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ff91003ccfecfd%3A0x1d95235fdb5987d9!2sZeeshan%20Travel%20%26%20Tourism!5e0!3m2!1sen!2sbd!4v1715855000000!5m2!1sen!2sbd" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="grayscale hover:grayscale-0 transition-all duration-700">
+                        </iframe>
+                    </div>
+                </div>
+                <div class="lg:w-2/3 p-12">
+                    <h3 class="text-2xl font-bold mb-8 text-blue-900">Send us a Message</h3>
+                    <form id="contactForm" class="grid md:grid-cols-2 gap-4">
+                        <input type="text" id="name" placeholder="Full Name" required class="w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        <input type="email" id="email" placeholder="Email" required class="w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        <input type="tel" id="phone" placeholder="Phone" required class="w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        <input type="text" id="country" placeholder="Interested Country" required class="w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                        <select id="visaType" required class="w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-sm">
+                            <option value="" disabled selected>Select Visa Type</option>
+                            <option value="Work Permit">Work Permit</option>
+                            <option value="Tourist">Tourist Visa</option>
+                            <option value="Insurance">Travel Insurance</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="flex flex-col justify-end">
+                            <label class="block text-[10px] font-bold text-slate-500 ml-2 mb-1">Passport Copy (Optional)</label>
+                            <input type="file" id="passport" accept=".jpg,.jpeg,.pdf" class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-xs">
+                        </div>
+                        <textarea id="message" placeholder="Message" class="md:col-span-2 w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 h-24 text-sm"></textarea>
+                        <button type="submit" class="md:col-span-2 bg-blue-700 text-white font-bold py-4 rounded-xl hover:bg-blue-800 transition-all shadow-lg">Send Inquiry via WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <a href="index.html" class="text-2xl font-playfair font-bold text-white mb-6 inline-block">Zeeshan <span class="text-amber-500">Travel</span></a>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12 text-slate-300 border-b border-slate-800 pb-12">
+                <div class="space-y-2">
+                    <h4 class="text-amber-500 font-bold uppercase tracking-wider text-xs">অফিসের ঠিকানা:</h4>
+                    <p class="text-xs">17 KDA Avenue. R.Amin Trade Center (6th Floor),<br>Tetultala Intersection, Sheikhpara, Khulna.</p>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="text-amber-500 font-bold uppercase tracking-wider text-xs">মোবাইল নম্বর:</h4>
+                    <p class="text-xs">+880 1908 019964</p>
+                    <p class="text-xs">+880 1908 702364</p>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="text-amber-500 font-bold uppercase tracking-wider text-xs">ইমেইল:</h4>
+                    <p class="text-xs">travelzeeshan0@gmail.com</p>
+                </div>
+            </div>
+            <div class="flex justify-center gap-6 mb-8 text-[10px] uppercase tracking-widest">
+                <a href="privacy-policy.html" class="hover:text-slate-300">Privacy Policy</a>
+                <a href="terms-of-service.html" class="hover:text-slate-300">Terms of Service</a>
+            </div>
+            <p class="text-xs pt-8">&copy; 2024 Zeeshan Travel & Tourism. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay hidden fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm items-center justify-center p-4" style="display: none;">
+        <div class="modal-content bg-white rounded-[2rem] p-10 max-w-sm w-full text-center shadow-2xl">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 success-icon-anim">
+                <i data-lucide="check-circle" class="w-12 h-12"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 mb-2 font-playfair">Success!</h2>
+            <p class="text-slate-600 mb-6 text-sm leading-relaxed">Thank you! Your inquiry has been processed. If WhatsApp didn't open automatically, please use the button below.</p>
+            <div class="space-y-3">
+                <a id="manualWaLink" href="#" target="_blank" class="w-full bg-[#25d366] hover:bg-[#128c7e] text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i> Open WhatsApp
+                </a>
+                <button id="closeModal" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl transition-all text-sm">
+                    Close & Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Content Security Policy (CSP) for security -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com;">
+    <title>Zeeshan Travel & Tourism | Premium Visa Consultancy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-times { font-family: 'Times New Roman', Times, serif; }
+        .video-docker video {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+        }
+        .video-overlay {
+            background: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.7));
+            backdrop-filter: blur(1px);
+        }
+        html { scroll-behavior: smooth; }
+        .nav-scrolled { background: rgba(255, 255, 255, 0.95); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .destination-card:hover img { transform: scale(1.1); }
+        
+        /* How It Works Card Animation */
+        .how-it-works-card-animated {
+            transform-style: preserve-3d;
+            animation: cardFloat3D 8s ease-in-out infinite alternate;
+        }
+        @keyframes cardFloat3D {
+            0% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+            50% { transform: translateY(-10px) rotateX(2deg) rotateY(-2deg); }
+            100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+        }
+        /* Destination 3D Slider Styles */
+        .dest-slider-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+        .dest-card-3d {
+            position: absolute;
+            width: 320px;
+            height: 420px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+            user-select: none;
+        }
+        .dest-card-3d.active { opacity: 1; pointer-events: auto; z-index: 10; transform: translate3d(0, 0, 0) scale(1.1); }
+        .dest-card-3d.prev { opacity: 0.6; pointer-events: auto; z-index: 5; transform: translate3d(-300px, 0, -250px) rotateY(35deg); }
+        .dest-card-3d.next { opacity: 0.6; pointer-events: auto; z-index: 5; transform: translate3d(280px, 0, -250px) rotateY(-35deg); }
+
+        @media (max-width: 768px) {
+            .dest-card-3d { width: 240px; height: 340px; }
+            .dest-card-3d.prev { transform: translate3d(-60px, 0, -150px) rotateY(15deg); opacity: 0.3; }
+            .dest-card-3d.next { transform: translate3d(60px, 0, -150px) rotateY(-15deg); opacity: 0.3; }
+            .dest-slider-wrapper { height: 400px; padding: 0 20px; }
+        }
+
+        /* Testimonial Slider Styles */
+        .testimonial-slide { display: none; }
+        .testimonial-slide.active { 
+            display: block;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: premiumFade 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; 
+        }
+        @keyframes premiumFade { 
+            0% { opacity: 0; transform: scale(0.97) translateY(20px); filter: blur(5px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+
+        /* Testimonial Card Hover Effect */
+        .testimonial-slide {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            background: #f8fafc;
+            border: 1px solid #f1f5f9;
+            cursor: default;
+        }
+        .testimonial-slide:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #d4af37;
+        }
+
+        /* Scroll Down Indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+            40% {transform: translateY(-10px) translateX(-50%);}
+            60% {transform: translateY(-5px) translateX(-50%);}
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <header class="relative w-full flex items-center justify-center overflow-hidden" style="height: calc(100vh - var(--nav-height));">
+        <div class="video-docker absolute top-0 left-0 w-full h-full overflow-hidden">
+            <video class="min-w-full min-h-full absolute object-cover" 
+                   src="media/introVideo.mp4" autoplay muted loop playsinline></video>
+        </div>
+        <div class="video-overlay absolute inset-0 z-0"></div>
+        <div class="relative z-10 text-center text-white px-6">
+            <h1 class="text-4xl md:text-8xl font-times font-bold mb-8 drop-shadow-2xl tracking-tight reveal fade-left">
+                Zeeshan <span class="text-amber-500">Travel</span> & Tourism
+            </h1>
+            <p class="text-lg md:text-2xl mb-12 max-w-3xl mx-auto text-slate-100 font-light leading-relaxed reveal fade-right">
+                Your trusted partner for global journeys. We provide expert advice and efficient visa processing services.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#services" class="bg-blue-700 hover:bg-blue-800 text-white px-10 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105">Our Services</a>
+                <a href="#contact" class="bg-white/5 backdrop-blur-xl border border-white/20 hover:bg-white/10 text-white px-10 py-4 rounded-full font-bold text-lg transition-all">Free Consultation</a>
+            </div>
+        </div>
+        <div class="scroll-down text-white opacity-50">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Section -->
+        <section id="about" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-16">
+                    <div class="md:w-1/2 reveal fade-zoom">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="About Zeeshan" class="rounded-3xl shadow-2xl">
+                    </div>
+                    <div class="md:w-1/2 reveal fade-right">
+                        <h4 class="text-blue-700 font-bold tracking-widest uppercase mb-4" data-i18n="about_title_h4">Pioneering Professional Consultancy</h4>
+                        <h2 class="text-4xl font-times font-bold mb-6" data-i18n="about_title_h2">জিশান ট্রাভেল: আপনার স্বপ্ন পূরণের এক দশক</h2>
+                        <p class="text-slate-600 text-lg mb-6 leading-relaxed font-times">
+                            <span data-i18n="about_text_part1">জিশান ট্রাভেল এন্ড ট্যুরিজম শুধুমাত্র একটি প্রতিষ্ঠান নয়, এটি হাজারো স্বপ্নবাজ মানুষের বিদেশ গমনের পথকে মসৃণ করার এক দৃঢ় অঙ্গীকার। খুলনার মাটি থেকে শুরু হওয়া আমাদের এই ক্ষুদ্র প্রয়াস আজ একটি মহীরুহে পরিণত হয়েছে।</span> <br><br>
+                            <span data-i18n="about_text_part2">আমাদের মূল লক্ষ্য ছিল সাধারণ মানুষের নাগালের মধ্যে সঠিক, স্বচ্ছ এবং আন্তর্জাতিক মানের ভিসা কনসালটেন্সি সেবা পৌঁছে দেওয়া। দীর্ঘ এক দশকেরও বেশি সময় ধরে আমরা অত্যন্ত সততা এবং নিষ্ঠার সাথে কাজ করে আসছি। আমরা গর্বিত যে, আমাদের সঠিক দিকনির্দেশনায় আজ হাজার হাজার মানুষ ইউরোপ, ওশেনিয়া এবং বিশ্বের বিভিন্ন উন্নত দেশে সগৌরবে কর্মরত এবং স্থায়ীভাবে বসবাস করছেন। প্রতিটি ক্লায়েন্টের স্বপ্নকে আমরা আমাদের নিজের স্বপ্ন মনে করি, আর এই দায়বদ্ধতাই আমাদের এই শিল্পে এক অনন্য এবং অগ্রগামী প্রতিষ্ঠানে পরিণত করেছে।</span>
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 mb-8">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700"><i data-lucide="award" class="w-5 h-5"></i></div>
+                                <span class="font-bold" data-i18n="certified_experts">Certified Experts</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                                <span class="font-bold" data-i18n="legal_process">100% Legal Process</span>
+                            </div>
+                        </div>
+                        <a href="about.html" class="text-blue-700 font-bold border-b-2 border-blue-700 pb-1 hover:text-blue-900 transition-all">Read Our Full Story</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 bg-slate-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-playfair font-bold mb-4">Our Premium Services</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto">We provide complete travel and immigration solutions.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <!-- Service Card (Staggered automatically by JS) -->
+                    <div class="bg-white p-10 rounded-3xl shadow-sm hover:shadow-xl transition-all border border-slate-100 group reveal fade-bottom">
+                        <div class="w-16 h-16 bg-blue-50 text-blue-700 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-blue-700 group-hover:text-white transition-all">
+                            <i data-lucide="briefcase" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="work_permit_visa">Work Permit Visa</h3>
+                        <p class="text-slate-600 mb-6" data-i18n="work_permit_desc">আমরা ইউরোপের শেঞ্জেন (Schengen) এবং নন-শেঞ্জেন (Non-Schengen) উভয় দেশের জন্য সঠিক জব কন্ট্রাক্ট এবং লিগ্যাল ফাইল প্রসেসিং নিশ্চিত করি।</p>
+                        <ul class="text-slate-500 space-y-2 mb-8">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span data-i18n="full_documentation">Full Documentation Support</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span data-i18n="legal_file_processing">Legal File Processing</span></li>
+                        </ul>
+                        <a href="services.html" class="text-blue-700 font-bold flex items-center gap-2 group-hover:gap-4 transition-all" data-i18n="learn_more">Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                    <div class="bg-white p-10 rounded-3xl shadow-sm hover:shadow-xl transition-all border border-slate-100 group reveal fade-bottom">
+                        <div class="w-16 h-16 bg-green-50 text-green-700 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-green-600 group-hover:text-white transition-all">
+                            <i data-lucide="globe" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" data-i18n="tourist_visa">Tourist Visa</h3>
+                        <p class="text-slate-600 mb-6" data-i18n="tourist_visa_desc">ইউরোপের শেঞ্জেন এবং নন-শেঞ্জেন দেশসহ বিশ্বের যেকোনো দেশে ভ্রমণের জন্য দ্রুত এবং নির্ভরযোগ্য সার্ভিস।</p>
+                        <ul class="text-slate-500 space-y-2 mb-8">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span data-i18n="document_preparation">Document Preparation</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> <span data-i18n="custom_travel_plans">Custom Travel Plans</span></li>
+                        </ul>
+                        <a href="services.html" class="text-blue-700 font-bold flex items-center gap-2 group-hover:gap-4 transition-all" data-i18n="learn_more">Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-24 bg-blue-900 text-white">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-4xl font-playfair font-bold mb-8" data-i18n="why_choose_us_h2">আমরা কেন আলাদা?</h2>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="bg-amber-500/20 text-amber-500 p-3 rounded-lg h-fit"><i data-lucide="check-circle" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-1" data-i18n="transparent_process_title">স্বচ্ছ এবং শতভাগ আইনী প্রক্রিয়া</h4>
+                                    <p class="text-blue-100" data-i18n="transparent_process_desc">আমরা প্রতিটি অ্যাপ্লিকেশনে স্বচ্ছতা বজায় রাখি এবং জাল কাগজপত্রের আশ্রয় নিই না।</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="bg-amber-500/20 text-amber-500 p-3 rounded-lg h-fit"><i data-lucide="users" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-1" data-i18n="expert_consultants_title">এক্সপার্ট ইমিগ্রেশন কনসালট্যান্টস</h4>
+                                    <p class="text-blue-100" data-i18n="expert_consultants_desc">আমাদের রয়েছে ইউরোপীয় ইমিগ্রেশন পলিসি সম্পর্কে গভীর জ্ঞানসম্পন্ন টিম।</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="bg-amber-500/20 text-amber-500 p-3 rounded-lg h-fit"><i data-lucide="clock" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-1" data-i18n="fast_processing_time_title">দ্রুত প্রসেসিং সময়</h4>
+                                    <p class="text-blue-100" data-i18n="fast_processing_time_desc">অপ্রয়োজনীয় বিলম্ব এড়িয়ে আমরা দ্রুততম সময়ে ফাইল জমা দেওয়া নিশ্চিত করি।</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="bg-amber-500/20 text-amber-500 p-3 rounded-lg h-fit"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-1" data-i18n="post_visa_support_title">ভিসা পরবর্তী সাপোর্ট</h4>
+                                    <p class="text-blue-100" data-i18n="post_visa_support_desc">ভিসা পাওয়ার পর গন্তব্য দেশে গিয়েও আমাদের সহযোগিতা অব্যাহত থাকে।</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="bg-white/10 p-10 rounded-3xl backdrop-blur-sm text-center">
+                            <div class="text-5xl font-playfair font-bold text-amber-500 mb-2">500+</div>
+                            <div class="text-blue-100 uppercase tracking-widest text-sm" data-i18n="visas_success">Visas Success</div>
+                        </div>
+                        <div class="bg-white/10 p-10 rounded-3xl backdrop-blur-sm text-center">
+                            <div class="text-5xl font-playfair font-bold text-amber-500 mb-2">98%</div>
+                            <div class="text-blue-100 uppercase tracking-widest text-sm" data-i18n="success_rate">Success Rate</div>
+                        </div>
+                        <div class="bg-white/10 p-10 rounded-3xl backdrop-blur-sm text-center">
+                            <div class="text-5xl font-playfair font-bold text-amber-500 mb-2">10+</div>
+                            <div class="text-blue-100 uppercase tracking-widest text-sm" data-i18n="years_experience">Years Experience</div>
+                        </div>
+                        <div class="bg-white/10 p-10 rounded-3xl backdrop-blur-sm text-center">
+                            <div class="text-5xl font-playfair font-bold text-amber-500 mb-2">500+</div>
+                            <div class="text-blue-100 uppercase tracking-widest text-sm" data-i18n="happy_clients">Happy Clients</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations -->
+        <section id="destinations" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal fade-bottom">
+                    <h2 class="text-4xl font-playfair font-bold mb-4">Top Destinations</h2>
+                    <p class="text-slate-600" data-i18n="destinations_subtitle">আমাদের ভিসা প্রসেসিং এর শীর্ষ দেশসমূহ।</p>
+                </div>
+                <div class="dest-slider-wrapper reveal fade-zoom">
+                    <!-- Portugal -->
+                    <div class="dest-card-3d active overflow-hidden rounded-3xl shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold" data-i18n="portugal">Portugal</h3>
+                            <p class="text-sm text-amber-500 font-bold">Work Permit</p>
+                        </div>
+                    </div>
+                    <!-- Serbia -->
+                    <div class="dest-card-3d next overflow-hidden rounded-3xl shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1549488344-cbb6c34cf08b?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold" data-i18n="serbia">Serbia</h3>
+                            <p class="text-sm text-amber-500 font-bold">Work Permit & Tourist</p>
+                        </div>
+                    </div>
+                    <!-- Australia -->
+                    <div class="dest-card-3d overflow-hidden rounded-3xl shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold" data-i18n="australia">Australia</h3>
+                            <p class="text-sm text-amber-500 font-bold">Work Visa</p>
+                        </div>
+                    </div>
+                    <!-- Italy -->
+                    <div class="dest-card-3d overflow-hidden rounded-3xl shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1529243856184-fd5465488984?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold" data-i18n="italy">Italy</h3>
+                            <p class="text-sm text-amber-500 font-bold">Work Permit & Tourist</p>
+                        </div>
+                    </div>
+                    <!-- Germany -->
+                    <div class="dest-card-3d overflow-hidden rounded-3xl shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold" data-i18n="germany">Germany</h3>
+                            <p class="text-sm text-amber-500 font-bold">Tourist</p>
+                        </div>
+                    </div>
+                    <!-- New Zealand -->
+                    <div class="dest-card-3d overflow-hidden rounded-3xl shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold" data-i18n="new_zealand">New Zealand</h3>
+                            <p class="text-sm text-amber-500 font-bold">Work Permit</p>
+                        </div>
+                    </div>
+                    <!-- France -->
+                    <div class="dest-card-3d overflow-hidden rounded-3xl shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold" data-i18n="france">France</h3>
+                            <p class="text-sm text-amber-500 font-bold">Tourist</p>
+                        </div>
+                    </div>
+                    <!-- Spain -->
+                    <div class="dest-card-3d overflow-hidden rounded-3xl shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold" data-i18n="spain">Spain</h3>
+                            <p class="text-sm text-amber-500 font-bold">Tourist</p>
+                        </div>
+                    </div>
+                    <!-- Belarus -->
+                    <div class="dest-card-3d overflow-hidden rounded-3xl shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1597176116047-978166946779?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold" data-i18n="belarus">Belarus</h3>
+                            <p class="text-sm text-amber-500 font-bold">Work Permit</p>
+                        </div>
+                    </div>
+                    <!-- Denmark -->
+                    <div class="dest-card-3d overflow-hidden rounded-3xl shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 to-transparent"></div>
+                        <div class="absolute bottom-8 left-8 text-white">
+                            <h3 class="text-2xl font-bold" data-i18n="denmark">Denmark</h3>
+                            <p class="text-sm text-amber-500 font-bold">Work Permit</p>
+                        </div>
+                    </div>
+                    <!-- ETC Card -->
+                    <div class="dest-card-3d prev overflow-hidden rounded-3xl shadow-2xl bg-blue-900">
+                        <div class="w-full h-full flex flex-col items-center justify-center text-center p-8 bg-gradient-to-br from-blue-900 to-blue-950">
+                            <div class="w-20 h-20 bg-amber-500/20 text-amber-500 rounded-full flex items-center justify-center mb-6">
+                                <i data-lucide="more-horizontal" class="w-12 h-12"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-white mb-2" data-i18n="and_more">And More...</h3>
+                            <p class="text-blue-200" data-i18n="contact_for_other_destinations">Contact us for other global destinations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="py-24 bg-slate-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-playfair font-bold mb-4" data-i18n="how_it_works_h2">How It Works</h2>
+                    <p class="text-slate-600" data-i18n="how_it_works_subtitle">খুব সহজে আপনার ভিসা প্রসেসিং শুরু করুন মাত্র ৩টি ধাপে।</p>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="flex-1 bg-white p-10 rounded-3xl shadow-sm text-center relative overflow-hidden how-it-works-card-animated" style="animation-delay: 0s;">
+                        <span class="absolute -top-4 -right-4 text-9xl font-bold text-slate-50">1</span>
+                        <div class="relative z-10">
+                            <div class="w-16 h-16 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center mx-auto mb-6"><i data-lucide="message-square" class="w-8 h-8"></i></div>
+                            <h3 class="text-2xl font-bold mb-4" data-i18n="consultation_title">Consultation</h3>
+                            <p class="text-slate-600" data-i18n="consultation_desc">সরাসরি আমাদের অফিসে এসে বিশেষজ্ঞ পরামর্শ নিন।</p>
+                        </div>
+                    </div>
+                    <div class="flex-1 bg-white p-10 rounded-3xl shadow-sm text-center relative overflow-hidden how-it-works-card-animated" style="animation-delay: 1s;">
+                        <span class="absolute -top-4 -right-4 text-9xl font-bold text-slate-50">2</span>
+                        <div class="relative z-10">
+                            <div class="w-16 h-16 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto mb-6"><i data-lucide="file-text" class="w-8 h-8"></i></div>
+                            <h3 class="text-2xl font-bold mb-4" data-i18n="documentation_title">Documentation</h3>
+                            <p class="text-slate-600" data-i18n="documentation_desc">আপনার প্রয়োজনীয় সব কাগজপত্র সংগ্রহ এবং সাবমিশন।</p>
+                        </div>
+                    </div>
+                    <div class="flex-1 bg-white p-10 rounded-3xl shadow-sm text-center relative overflow-hidden how-it-works-card-animated" style="animation-delay: 2s;">
+                        <span class="absolute -top-4 -right-4 text-9xl font-bold text-slate-50">3</span>
+                        <div class="relative z-10">
+                            <div class="w-16 h-16 bg-green-100 text-green-700 rounded-full flex items-center justify-center mx-auto mb-6"><i data-lucide="plane" class="w-8 h-8"></i></div>
+                            <h3 class="text-2xl font-bold mb-4" data-i18n="visa_approval_title">Visa Approval</h3>
+                            <p class="text-slate-600" data-i18n="visa_approval_desc">অভিনন্দন! আপনার কাঙ্ক্ষিত ভিসা সংগ্রহ এবং বিশ্বভ্রমণ শুরু।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="py-24 bg-white overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-playfair font-bold mb-4" data-i18n="client_stories_h2">Client Success Stories</h2>
+                    <p class="text-slate-600" data-i18n="client_stories_subtitle">আমাদের সফল ক্লায়েন্টদের কথা।</p>
+                </div>
+
+                <div class="relative max-w-6xl mx-auto">
+                    <div class="testimonial-slide active">
+                        <div class="flex gap-1 mb-4 text-amber-500"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                        <p class="text-slate-600 mb-6 italic text-sm">"Zeeshan Travel এর মাধ্যমে আমি পর্তুগালের ওয়ার্ক ভিসা পেয়েছি। তাদের সার্ভিস খুবই প্রফেশনাল।"</p>
+                        <h5 class="font-bold text-slate-900">Ariful Islam</h5>
+                        <p class="text-xs text-blue-700 font-semibold uppercase">Portugal Work Visa</p>
+                    </div>
+
+                    <div class="testimonial-slide">
+                        <div class="flex gap-1 mb-4 text-amber-500"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                        <p class="text-slate-600 mb-6 italic text-sm">"সার্বিয়ার ভিসার জন্য এখান থেকেই সঠিক পরামর্শ পেয়েছি এবং ভিসা হয়েছে।"</p>
+                        <h5 class="font-bold text-slate-900">Mehidy Hasan</h5>
+                        <p class="text-xs text-blue-700 font-semibold uppercase">Serbia Residence</p>
+                    </div>
+
+                    <div class="testimonial-slide">
+                        <div class="flex gap-1 mb-4 text-amber-500"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                        <p class="text-slate-600 mb-6 italic text-sm">"ডেনমার্কের শেঞ্জেন ভিসার জন্য তাদের ডকুমেণ্টেশন ছিল একদম নিখুঁত।"</p>
+                        <h5 class="font-bold text-slate-900">Sumon Ahmed</h5>
+                        <p class="text-xs text-blue-700 font-semibold uppercase">Denmark Schengen</p>
+                    </div>
+
+                    <div class="testimonial-slide">
+                        <div class="flex gap-1 mb-4 text-amber-500"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                        <p class="text-slate-600 mb-6 italic text-sm">"গ্রীসে এগ্রিকালচারাল ভিসার জন্য জিশান ট্রাভেল এর ওপর চোখ বন্ধ করে ভরসা করা যায়।"</p>
+                        <h5 class="font-bold text-slate-900">Rashed Khan</h5>
+                        <p class="text-xs text-blue-700 font-semibold uppercase">Greece Agricultural</p>
+                    </div>
+
+                    <div class="testimonial-slide">
+                        <div class="flex gap-1 mb-4 text-amber-500"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                        <p class="text-slate-600 mb-6 italic text-sm">"সার্বিয়াতে ড্রাইভিং জবে আসার সব ধাপ তারা সফলভাবে সম্পন্ন করেছে।"</p>
+                        <h5 class="font-bold text-slate-900">Jahangir Alam</h5>
+                        <p class="text-xs text-blue-700 font-semibold uppercase">Serbia Driver</p>
+                    </div>
+                    <!-- Note: Please follow this pattern for all other 31 success stories by removing the Group wrappers -->
+
+                    <!-- Navigation Dots / Buttons -->
+                    <div class="flex justify-center gap-4 mt-12">
+                        <button id="prevBtn" class="p-3 rounded-full bg-slate-100 hover:bg-blue-700 hover:text-white transition-all"><i data-lucide="arrow-left"></i></button>
+                        <button id="nextBtn" class="p-3 rounded-full bg-slate-100 hover:bg-blue-700 hover:text-white transition-all"><i data-lucide="arrow-right"></i></button>
+                    </div>
+
+                    <div class="text-center mt-12">
+                        <button id="viewAllStoriesBtn" class="bg-slate-900 text-white px-10 py-4 rounded-full font-bold hover:bg-blue-700 transition-all shadow-xl hover:scale-105 transform" data-i18n="100_stories">
+                            100+ Success Stories
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Success Stories Gallery Modal -->
+        <div id="allStoriesModal" class="fixed inset-0 z-[110] bg-slate-900/90 backdrop-blur-md hidden items-center justify-center p-4">
+            <div class="bg-white rounded-[3rem] w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl">
+                <div class="p-8 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                    <div>
+                        <h2 class="text-3xl font-playfair font-bold text-slate-900" data-i18n="success_gallery">Success Gallery</h2>
+                        <p class="text-slate-500 text-sm mt-1" data-i18n="success_gallery_subtitle">Celebrating our successful global family across 8+ countries.</p>
+                    </div>
+                    <button id="closeStoriesModal" class="p-3 hover:bg-red-50 hover:text-red-500 rounded-full transition-all text-slate-400">
+                        <i data-lucide="x" class="w-8 h-8"></i>
+                    </button>
+                </div>
+                <div id="storiesGrid" class="p-8 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 bg-slate-50/50">
+                    <!-- Stories will be injected by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-slate-50">
+            <div class="container mx-auto px-6">
+                <div class="bg-white rounded-[3rem] shadow-xl overflow-hidden flex flex-col lg:flex-row">
+                    <div class="lg:w-1/3 bg-blue-900 p-12 text-white">
+                        <h2 class="text-3xl font-playfair font-bold mb-8" data-i18n="contact_info_h2">Contact Info</h2>
+                        <div class="space-y-8">
+                            <a href="https://maps.app.goo.gl/cfyPDM839gWLXRCC6" target="_blank" rel="noopener noreferrer" class="flex gap-4 hover:text-amber-500 transition-colors group">
+                                <i data-lucide="map-pin" class="text-amber-500"></i>
+                                <p data-i18n="address">6th Floor, R. Amin Trade Center, 17 KDA Avenue, Tetultola More, Khulna</p>
+                            </a>
+                            <div class="flex gap-4">
+                                <i data-lucide="phone" class="text-amber-500"></i>
+                                <div class="text-sm">
+                                    <p class="cursor-pointer hover:text-amber-500 transition-colors" onclick="navigator.clipboard.writeText('+8801908019964'); alert('Number copied: +880 1908 019964');">+880 1908 019964</p>
+                                    <p class="cursor-pointer hover:text-amber-500 transition-colors mt-1" onclick="navigator.clipboard.writeText('+8801908702364'); alert('Number copied: +880 1908 702364');">+880 1908 702364</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <i data-lucide="mail" class="text-amber-500"></i>
+                                <p class="cursor-pointer hover:text-amber-500 transition-colors" onclick="navigator.clipboard.writeText('travelzeeshan0@gmail.com'); alert('Email address copied!');" data-i18n="email">travelzeeshan0@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="mt-12">
+                            <h4 class="font-bold mb-4" data-i18n="follow_us">Follow Us</h4>
+                            <div class="flex gap-4">
+                                <a href="https://wa.me/8801908019964" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-amber-500 transition-all text-white" title="+880 1908 019964"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+                                <a href="https://www.facebook.com/profile.php?id=61586110294607" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-amber-500 transition-all text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-2/3 p-12">
+                        <h2 class="text-3xl font-playfair font-bold mb-8" data-i18n="send_message_h2">Send us a Message</h2>
+                        <form id="contactForm" class="grid md:grid-cols-2 gap-4">
+                            <input type="text" id="name" placeholder="Full Name" required class="w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" data-i18n="full_name">
+                            <input type="email" id="email" placeholder="Email Address (Optional)" class="w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" data-i18n="email_address_optional">
+                            <input type="tel" id="phone" placeholder="Phone Number" required class="w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" data-i18n="phone_number">
+                            <input type="text" id="country" placeholder="Interested Country" required class="w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" data-i18n="interested_country">
+                            <select id="visaType" required class="w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-sm">
+                                <option value="" disabled selected data-i18n="select_visa_type">Select Visa Type</option>
+                                <option value="Work Permit" data-i18n="work_permit">Work Permit</option>
+                                <option value="Tourist" data-i18n="tourist_visa_option">Tourist Visa</option>
+                                <option value="Other" data-i18n="other">Other</option>
+                            </select>
+                            <div class="flex flex-col justify-end">
+                                <label class="block text-[10px] font-bold text-slate-500 ml-2 mb-1" data-i18n="passport_copy_optional">Passport Copy (Optional)</label>
+                                <input type="file" id="passport" accept=".jpg,.jpeg,.pdf" class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-xs">
+                            </div>
+                            <textarea id="message" placeholder="Your Message" class="md:col-span-2 w-full px-6 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 h-24 text-sm" data-i18n="your_message"></textarea>
+                            <button type="submit" class="md:col-span-2 bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-blue-200" data-i18n="send_inquiry_whatsapp">
+                                Send Inquiry on WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Office Location Map Section -->
+    <section class="w-full">
+        <div class="bg-white py-12 container mx-auto px-6">
+            <h2 class="text-3xl font-playfair font-bold text-slate-900 border-l-4 border-amber-500 pl-4 uppercase tracking-wider mb-2" data-i18n="find_our_office_h2">Find Our Office</h2>
+            <p class="text-slate-500 text-sm" data-i18n="find_our_office_subtitle">Visit us at our Khulna office for a professional consultation.</p>
+        </div>
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.5677055018654!2d89.55086037531773!3d22.818476679318183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ff91003ccfecfd%3A0x1d95235fdb5987d9!2sZeeshan%20Travel%20%26%20Tourism!5e0!3m2!1sen!2sbd!4v1715855000000!5m2!1sen!2sbd" 
+            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="grayscale hover:grayscale-0 transition-all duration-700 block shadow-inner"></iframe>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-400 pt-20 pb-10 border-t border-slate-900">
+        <div class="container mx-auto px-6 text-center">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 text-left">
+                <!-- Brand -->
+                <div class="space-y-6 text-center md:text-left">
+                    <a href="index.html" class="font-playfair text-2xl font-bold text-white mb-6 inline-block">
+                        Zeeshan <span class="text-amber-500">Travel</span>
+                    </a>
+                    <p class="text-sm leading-relaxed pr-4">
+                            পেশাদার ভিসা কনসালটেন্সি এবং ট্রাভেল পরিষেবা প্রদানকারী প্রতিষ্ঠান। ২০১৪ সাল থেকে আমরা বিশ্বস্ততার সাথে পরিষেবা দিয়ে আসছি।
+                    </p>
+                    <div class="flex gap-4 justify-center md:justify-start">
+                        <a href="https://wa.me/8801908019964" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition-all text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+                        <a href="https://www.facebook.com/profile.php?id=61586110294607" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-amber-500 hover:text-slate-900 transition-all text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-l-4 border-amber-500 pl-3 inline-block md:block">Quick Links</h4>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li><a href="index.html" class="hover:text-amber-500 transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-amber-500 transition-colors">About Us</a></li>
+                        <li><a href="destinations.html" class="hover:text-amber-500 transition-colors">Destinations</a></li>
+                        <li><a href="contact.html" class="hover:text-amber-500 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-l-4 border-amber-500 pl-3 inline-block md:block">Our Services</h4>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li class="hover:text-amber-500 cursor-pointer transition-colors">European Work Permits</li>
+                        <li class="hover:text-amber-500 cursor-pointer transition-colors">Tourist Visa Processing</li>
+                        <li class="hover:text-amber-500 cursor-pointer transition-colors">Schengen Consultation</li>
+                        <li class="hover:text-amber-500 cursor-pointer transition-colors">Travel Insurance</li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-6 text-center md:text-left">
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-l-4 border-amber-500 pl-3 inline-block md:block">Contact Info</h4>
+                    <a href="https://maps.app.goo.gl/cfyPDM839gWLXRCC6" target="_blank" rel="noopener noreferrer" class="flex gap-4 justify-center md:justify-start group hover:text-amber-500 transition-colors">
+                        <i data-lucide="map-pin" class="text-amber-500 shrink-0 group-hover:scale-110 transition-transform w-5 h-5"></i>
+                        <p class="text-sm leading-relaxed">6th Floor, R. Amin Trade Center, 17 KDA Avenue, Tetultola More, Khulna</p>
+                    </a>
+                    <div class="flex gap-4 justify-center md:justify-start group">
+                        <i data-lucide="phone" class="text-amber-500 shrink-0 group-hover:scale-110 transition-transform w-5 h-5"></i>
+                        <div class="text-sm">
+                            <p class="cursor-pointer hover:text-white" onclick="navigator.clipboard.writeText('+8801908019964'); alert('Number copied!');">
+                                +880 1908 019964
+                            </p>
+                            <p class="cursor-pointer hover:text-white mt-1" onclick="navigator.clipboard.writeText('+8801908702364'); alert('Number copied!');">
+                                +880 1908 702364
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 justify-center md:justify-start group">
+                        <i data-lucide="mail" class="text-amber-500 shrink-0 group-hover:scale-110 transition-transform w-5 h-5"></i>
+                        <p class="text-sm cursor-pointer hover:text-white" onclick="navigator.clipboard.writeText('travelzeeshan0@gmail.com'); alert('Email address copied!');">travelzeeshan0@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-900 pt-10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs tracking-widest uppercase">
+                <p>© 2024 Zeeshan Travel & Tourism. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="privacy-policy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="terms-of-service.html" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay hidden fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm items-center justify-center p-4" style="display: none;">
+        <div class="modal-content bg-white rounded-[2rem] p-10 max-w-sm w-full text-center shadow-2xl">
+            <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 success-icon-anim">
+                <i data-lucide="check-circle" class="w-12 h-12"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 mb-2 font-playfair" data-i18n="success_modal_title">Success!</h2>
+            <p class="text-slate-600 mb-6 text-sm leading-relaxed" data-i18n="success_modal_message">Thank you! Your inquiry has been processed. If WhatsApp didn't open automatically, please use the button below.</p>
+            <div class="space-y-3">
+                <a id="manualWaLink" href="#" target="_blank" class="w-full bg-[#25d366] hover:bg-[#128c7e] text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i> <span data-i18n="open_whatsapp">Open WhatsApp</span>
+                </a>
+                <button id="closeModal" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl transition-all text-sm" data-i18n="close_done">
+                    Close & Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Float Button -->
+    <button id="emailFloatBtn" class="fixed bottom-48 right-8 bg-red-600 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-all z-50 group">
+        <div class="absolute inset-0 bg-red-600 animate-pulse opacity-20 rounded-full"></div>
+        <i data-lucide="mail" class="w-8 h-8"></i>
+    </button>
+
+    <!-- Call Us Float -->
+    <a href="tel:+8801908019964" class="fixed bottom-28 right-8 bg-blue-700 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-all z-50 group">
+        <div class="absolute inset-0 bg-blue-700 animate-pulse opacity-20 rounded-full"></div>
+        <i data-lucide="phone" class="w-8 h-8"></i>
+    </a>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/8801908019964" class="fixed bottom-8 right-8 bg-[#25d366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-all z-50 group">
+        <div class="absolute inset-0 bg-[#25d366] animate-ping opacity-20 rounded-full"></div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="w-8 h-8">
+    </a>
+
+    <!-- Email Inquiry Popup Modal -->
+    <div id="emailInquiryModal" class="fixed inset-0 z-[120] bg-slate-900/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] w-full max-w-md p-8 shadow-2xl relative">
+            <button id="closeEmailModal" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h2 class="text-2xl font-playfair font-bold text-blue-900 mb-2" data-i18n="send_an_email">Send an Email</h2>
+            <p class="text-slate-500 text-xs mb-6" data-i18n="email_inquiry_subtitle">আমাদের বিশেষজ্ঞ টিমের সাথে ইমেইলের মাধ্যমে যোগাযোগ করুন।</p>
+            <form id="emailInquiryForm" class="space-y-4">
+                <div>
+                    <input type="text" id="inquiryName" placeholder="আপনার নাম" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm" data-i18n="your_name">
+                </div>
+                <div class="grid grid-cols-1 gap-4">
+                    <input type="email" id="inquiryEmail" placeholder="ইমেইল ঠিকানা" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm" data-i18n="email">
+                    <input type="tel" id="inquiryPhone" placeholder="মোবাইল নম্বর" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm" data-i18n="mobile_number">
+                </div>
+                <textarea id="inquiryMessage" placeholder="আপনার মেসেজটি লিখুন..." required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none h-28 text-sm" data-i18n="your_message"></textarea>
+                <button type="submit" id="emailSubmitBtn" class="w-full bg-red-600 text-white font-bold py-4 rounded-xl hover:bg-red-700 transition-all shadow-lg flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i> <span data-i18n="send_message">Send Message</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

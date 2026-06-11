@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countries | Zeeshan Travel & Tourism</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Shared Navbar Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <section class="hero small-hero">
+        <div class="container">
+            <h1>Destinations We <span class="highlight">Process</span></h1>
+            <p>Explore work and study opportunities across the globe.</p>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="container">
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="europe">Europe</button>
+                <button class="filter-btn" data-filter="oceania">Oceania</button>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="europe">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591" alt="Denmark">
+                    <div class="country-label">Denmark</div>
+                </div>
+                <div class="gallery-item" data-category="europe">
+                    <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b" alt="Portugal">
+                    <div class="country-label">Portugal</div>
+                </div>
+                <div class="gallery-item" data-category="europe">
+                    <img src="https://images.unsplash.com/photo-1563911302283-d2bc129e7570" alt="Serbia">
+                    <div class="country-label">Serbia</div>
+                </div>
+                <div class="gallery-item" data-category="europe">
+                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077" alt="Greece">
+                    <div class="country-label">Greece</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Zeeshan Travel & Tourism | R.Amin Trade Center, Khulna.</p>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
